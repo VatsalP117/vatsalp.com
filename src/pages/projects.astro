@@ -1,0 +1,85 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+
+const projects = [
+    {
+        title: "Iris Analytics",
+        desc: "A lightweight, privacy-focused web analytics library. Built with a Go backend and a 2kb JavaScript SDK.",
+        tags: ["Go", "PostgreSQL", "TypeScript"],
+        link: "#",
+        year: "2026",
+    },
+    {
+        title: "Daily Rashifal",
+        desc: "A minimal horoscope platform focused on accessibility and speed. Features server-side rendering for optimal SEO.",
+        tags: ["React", "Next.js", "Redis"],
+        link: "#",
+        year: "2025",
+    },
+    {
+        title: "Kegel & Core",
+        desc: "Progressive web app for tracking health exercises. Uses local-first architecture for offline availability.",
+        tags: ["Vite", "React", "PWA"],
+        link: "#",
+        year: "2025",
+    },
+];
+
+const Icons = {
+    ArrowUpRight: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`,
+};
+---
+
+<Layout title="Projects | Software Developer">
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+        <Header currentPage="projects" />
+        <Navigation currentPage="projects" />
+
+        <main class="min-h-[300px]">
+            <div
+                class="grid gap-12 animate-in fade-in slide-in-from-bottom-2 duration-500"
+            >
+                {
+                    projects.map((project) => (
+                        <div class="group cursor-pointer block">
+                            <div class="flex justify-between items-baseline mb-3">
+                                <h3 class="font-medium text-lg text-gray-900 group-hover:underline decoration-gray-300 underline-offset-4 decoration-1">
+                                    {project.title}
+                                </h3>
+                                <span class="text-xs font-mono text-gray-400">
+                                    {project.year}
+                                </span>
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4 max-w-lg">
+                                {project.desc}
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <div class="flex gap-2">
+                                    {project.tags.map((tag) => (
+                                        <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded-md">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                }
+
+                <div class="pt-8 flex justify-center">
+                    <a
+                        href="#"
+                        class="flex items-center gap-2 text-sm text-gray-400 hover:text-black transition-colors"
+                    >
+                        View Github <span set:html={Icons.ArrowUpRight} />
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <Footer />
+    </div>
+</Layout>

@@ -1,0 +1,121 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Footer from "../../components/Footer.astro";
+
+// Define posts data for getStaticPaths
+const postsData: Record<
+    string,
+    { date: string; title: string; readTime: string; content: string }
+> = {
+    "why-i-chose-go-for-analytics": {
+        date: "Jan 28, 2026",
+        title: "Why I chose Go for Analytics",
+        readTime: "5 min read",
+        content: `
+      <p class="mb-6">When building <strong>Iris</strong>, I needed a language that could handle concurrent write operations without the overhead of the JVM or the complexity of manual memory management in Rust. Python was too slow for the ingestion layer, and Node.js struggled with the CPU-bound tasks of data aggregation.</p>
+      <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-900">The Concurrency Model</h3>
+      <p class="mb-6">Go's goroutines were the deciding factor. The ability to spawn thousands of lightweight threads to handle incoming analytics beacons changed how I architected the ingestion service.</p>
+      <div class="bg-gray-100 p-4 rounded-md font-mono text-sm mb-6 overflow-x-auto">
+        <span class="text-blue-600">func</span> <span class="text-yellow-600">ingestEvent</span>(w http.ResponseWriter, r *http.Request) {<br/>
+        &nbsp;&nbsp;<span class="text-blue-600">go</span> <span class="text-yellow-600">processAsync</span>(payload)<br/>
+        &nbsp;&nbsp;w.<span class="text-yellow-600">WriteHeader</span>(http.StatusOK)<br/>
+        }
+      </div>
+      <p class="mb-6">This allowed us to return a 200 OK to the client immediately while processing the data in the background.</p>
+    `,
+    },
+    "authentication-cookies-vs-jwts": {
+        date: "Jan 15, 2026",
+        title: "Authentication: Cookies vs. JWTs",
+        readTime: "8 min read",
+        content: `
+       <p class="mb-6">There is a constant debate in the frontend community about where to store authentication tokens. LocalStorage is easy, but it opens you up to XSS attacks. Cookies are secure, but they come with CSRF complexities.</p>
+       <p class="mb-6">For my recent project, I opted for a hybrid approach: handling the refresh token in an HTTP-only cookie, and keeping the short-lived access token in React state.</p>
+    `,
+    },
+    "deploying-on-vercel-with-namecheap": {
+        date: "Jan 02, 2026",
+        title: "Deploying on Vercel with Namecheap",
+        readTime: "4 min read",
+        content: `
+      <p class="mb-6">Setting up a custom domain shouldn't be hard, but DNS propagation can be tricky. Here is my checklist for zero-downtime migrations.</p>
+    `,
+    },
+};
+
+export function getStaticPaths() {
+    const posts = {
+        "why-i-chose-go-for-analytics": {},
+        "authentication-cookies-vs-jwts": {},
+        "deploying-on-vercel-with-namecheap": {},
+    };
+    return Object.keys(posts).map((id) => ({
+        params: { id },
+    }));
+}
+
+const { id } = Astro.params;
+const post = postsData[id as string];
+
+if (!post) {
+    return Astro.redirect("/writing");
+}
+
+const Icons = {
+    ArrowLeft: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
+};
+---
+
+<Layout title={`${post.title} | Software Developer`}>
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+        <a
+            href="/writing"
+            class="flex items-center gap-2 text-sm text-gray-400 hover:text-black transition-colors mb-12 group"
+        >
+            <span
+                class="group-hover:-translate-x-1 transition-transform"
+                set:html={Icons.ArrowLeft}
+            /> Back to writing
+        </a>
+
+        <article class="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <header class="mb-10">
+                <div class="flex gap-4 text-xs font-mono text-gray-400 mb-4">
+                    <span>{post.date}</span>
+                    <span class="w-px h-4 bg-gray-300"></span>
+                    <span>{post.readTime}</span>
+                </div>
+                <h1
+                    class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 leading-tight"
+                >
+                    {post.title}
+                </h1>
+            </header>
+            <div
+                class="prose prose-stone prose-lg max-w-none text-gray-700 leading-loose"
+                set:html={post.content}
+            />
+        </article>
+
+        <hr class="my-12 border-gray-200" />
+
+        <div
+            class="flex justify-between items-center bg-gray-50 p-6 rounded-lg"
+        >
+            <div>
+                <p class="text-sm font-semibold text-gray-900">Enjoyed this?</p>
+                <p class="text-xs text-gray-500 mt-1">
+                    Check out my other articles.
+                </p>
+            </div>
+            <a
+                href="/writing"
+                class="text-sm border border-gray-300 px-4 py-2 rounded bg-white hover:bg-gray-50 transition-colors"
+            >
+                Back to Writing
+            </a>
+        </div>
+
+        <Footer />
+    </div>
+</Layout>

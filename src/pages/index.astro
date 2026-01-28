@@ -1,17 +1,65 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Software Developer">
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+        <Header currentPage="about" />
+        <Navigation currentPage="about" />
+
+        <main
+            class="min-h-[300px] animate-in fade-in slide-in-from-bottom-2 duration-500"
+        >
+            <section class="space-y-8">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4">
+                        About
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        I'm a software developer with a focus on building
+                        performant backend systems and intuitive user
+                        interfaces. My work spans from low-level systems
+                        programming to modern web applications.
+                    </p>
+                </div>
+
+                <div>
+                    <h3
+                        class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider"
+                    >
+                        Currently
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Building <span class="font-medium text-gray-900"
+                            >Iris Analytics</span
+                        > — a lightweight, privacy-focused web analytics platform.
+                        The goal is to provide meaningful insights without the complexity
+                        of traditional analytics tools.
+                    </p>
+                </div>
+
+                <div>
+                    <h3
+                        class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider"
+                    >
+                        Previously
+                    </h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>
+                            • Developed horoscope platforms with optimized SEO
+                        </li>
+                        <li>• Built PWAs with offline-first architecture</li>
+                        <li>
+                            • Worked on authentication systems and API design
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <Footer />
+    </div>
+</Layout>
