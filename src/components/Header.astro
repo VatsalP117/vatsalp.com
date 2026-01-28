@@ -63,4 +63,28 @@ const Icons = {
             </div>
         )
     }
+    {
+        currentPage === "projects" && (
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-gray-900">
+                    Projects
+                </h1>
+                <p class="text-gray-600 leading-relaxed font-light">
+                    Things I've built, from analytics platforms to mobile apps.
+                </p>
+            </div>
+        )
+    }
+    {
+        currentPage === "writing" && (
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-gray-900">
+                    Writing
+                </h1>
+                <p class="text-gray-600 leading-relaxed font-light">
+                    Thoughts on engineering, architecture, and the web.
+                </p>
+            </div>
+        )
+    }
 </header>
