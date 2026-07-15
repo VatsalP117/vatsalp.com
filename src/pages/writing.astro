@@ -6,61 +6,57 @@ import Footer from "../components/Footer.astro";
 
 const posts = [
     {
-        id: "why-i-chose-go-for-analytics",
-        date: "Jan 28, 2026",
-        title: "Why I chose Go for Analytics",
-        readTime: "5 min read",
+        id: "the-interesting-part-of-agentic-coding",
+        label: "Agentic coding",
+        title: "The interesting part of agentic coding is the harness",
+        readTime: "4 min",
         excerpt:
-            "When building Iris, I needed a language that could handle concurrent write operations without the overhead of the JVM...",
+            "Code generation is the flashy bit. Context, boundaries, verification, and feedback loops are what make an agent useful twice.",
     },
     {
-        id: "authentication-cookies-vs-jwts",
-        date: "Jan 15, 2026",
-        title: "Authentication: Cookies vs. JWTs",
-        readTime: "8 min read",
+        id: "push-and-deploy-is-a-complicated-sentence",
+        label: "Building Hostbox",
+        title: "“Push and deploy” is a surprisingly complicated sentence",
+        readTime: "5 min",
         excerpt:
-            "A deep dive into stateless authentication. When to use HTTP-only cookies and when to store tokens in memory.",
+            "A deployment button hides commit identity, build isolation, state transitions, routing, logs, and a lot of ways to fail halfway through.",
     },
     {
-        id: "deploying-on-vercel-with-namecheap",
-        date: "Jan 02, 2026",
-        title: "Deploying on Vercel with Namecheap",
-        readTime: "4 min read",
+        id: "learning-postgres-past-the-happy-path",
+        label: "Learning in public",
+        title: "Learning Postgres past the happy path",
+        readTime: "3 min",
         excerpt:
-            "A quick guide on DNS propagation and setting up SSL certs for custom domains on the Vercel platform.",
+            "I knew how to put data into Postgres. I’m learning how to understand what it does after that—and why a query changes its mind.",
     },
 ];
 ---
 
-<Layout title="Writing | Software Developer">
-    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+<Layout
+    title="Notes — Vatsal Patel"
+    description="Notes by Vatsal Patel on backend systems, Postgres, deployment infrastructure, and agentic coding."
+>
+    <div class="page-shell">
         <Header currentPage="writing" />
         <Navigation currentPage="writing" />
 
-        <main class="min-h-[300px]">
-            <div
-                class="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-2 duration-500"
-            >
-                {
-                    posts.map((post) => (
-                        <a
-                            href={`/writing/${post.id}`}
-                            class="group py-2 hover:bg-gray-50 -mx-4 px-4 rounded-lg transition-colors block"
-                        >
-                            <div class="flex justify-between items-baseline mb-1 text-xs text-gray-400 font-mono">
-                                <span>{post.date}</span>
+        <main class="page-content notes-list">
+            {
+                posts.map((post, index) => (
+                    <a href={`/writing/${post.id}`} class="note-row">
+                        <span class="note-number">0{index + 1}</span>
+                        <div>
+                            <div class="post-meta">
+                                <span>{post.label}</span>
                                 <span>{post.readTime}</span>
                             </div>
-                            <h3 class="font-medium text-lg mb-2 text-gray-900 group-hover:text-blue-600 transition-colors">
-                                {post.title}
-                            </h3>
-                            <p class="text-sm text-gray-500 line-clamp-2">
-                                {post.excerpt}
-                            </p>
-                        </a>
-                    ))
-                }
-            </div>
+                            <h2>{post.title}</h2>
+                            <p>{post.excerpt}</p>
+                        </div>
+                        <span class="note-arrow" aria-hidden="true">→</span>
+                    </a>
+                ))
+            }
         </main>
 
         <Footer />

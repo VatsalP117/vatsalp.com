@@ -2,56 +2,79 @@
 import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/Footer.astro";
 
-// Define posts data for getStaticPaths
 const postsData: Record<
     string,
-    { date: string; title: string; readTime: string; content: string }
+    { label: string; title: string; readTime: string; description: string; content: string }
 > = {
-    "why-i-chose-go-for-analytics": {
-        date: "Jan 28, 2026",
-        title: "Why I chose Go for Analytics",
-        readTime: "5 min read",
-        content: `
-      <p class="mb-6">When building <strong>Iris</strong>, I needed a language that could handle concurrent write operations without the overhead of the JVM or the complexity of manual memory management in Rust. Python was too slow for the ingestion layer, and Node.js struggled with the CPU-bound tasks of data aggregation.</p>
-      <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-900">The Concurrency Model</h3>
-      <p class="mb-6">Go's goroutines were the deciding factor. The ability to spawn thousands of lightweight threads to handle incoming analytics beacons changed how I architected the ingestion service.</p>
-      <div class="bg-gray-100 p-4 rounded-md font-mono text-sm mb-6 overflow-x-auto">
-        <span class="text-blue-600">func</span> <span class="text-yellow-600">ingestEvent</span>(w http.ResponseWriter, r *http.Request) {<br/>
-        &nbsp;&nbsp;<span class="text-blue-600">go</span> <span class="text-yellow-600">processAsync</span>(payload)<br/>
-        &nbsp;&nbsp;w.<span class="text-yellow-600">WriteHeader</span>(http.StatusOK)<br/>
-        }
-      </div>
-      <p class="mb-6">This allowed us to return a 200 OK to the client immediately while processing the data in the background.</p>
-    `,
-    },
-    "authentication-cookies-vs-jwts": {
-        date: "Jan 15, 2026",
-        title: "Authentication: Cookies vs. JWTs",
-        readTime: "8 min read",
-        content: `
-       <p class="mb-6">There is a constant debate in the frontend community about where to store authentication tokens. LocalStorage is easy, but it opens you up to XSS attacks. Cookies are secure, but they come with CSRF complexities.</p>
-       <p class="mb-6">For my recent project, I opted for a hybrid approach: handling the refresh token in an HTTP-only cookie, and keeping the short-lived access token in React state.</p>
-    `,
-    },
-    "deploying-on-vercel-with-namecheap": {
-        date: "Jan 02, 2026",
-        title: "Deploying on Vercel with Namecheap",
+    "the-interesting-part-of-agentic-coding": {
+        label: "Agentic coding",
+        title: "The interesting part of agentic coding is the harness",
         readTime: "4 min read",
+        description: "Why context, boundaries, checks, and feedback loops matter more than watching an AI agent type quickly.",
         content: `
-      <p class="mb-6">Setting up a custom domain shouldn't be hard, but DNS propagation can be tricky. Here is my checklist for zero-downtime migrations.</p>
-    `,
+            <p>Watching an agent turn a prompt into a pile of code is still a little magical. It is also the least interesting part once you try to use agents for real work.</p>
+            <p>The hard question is not “can it write this function?” It usually can. The question is whether it can understand the job, make a sensible change inside an existing codebase, prove that the change works, and leave the repository in a state that another human—or agent—can pick up.</p>
+
+            <h2>Good context beats a heroic prompt</h2>
+            <p>I get better results when the repository explains itself: small architecture notes, useful commands, clear ownership boundaries, and examples of the patterns already in use. A giant one-off prompt can compensate for missing context, but only once. Good project context keeps paying rent.</p>
+
+            <h2>Boundaries make agents more capable</h2>
+            <p>“Do whatever you think is best” sounds freeing, but it quietly hands the agent a huge decision tree. A clear scope, a definition of done, and a few explicit non-goals let it spend more effort on the engineering instead of guessing what I meant.</p>
+
+            <h2>The checks are part of the product</h2>
+            <p>An agent that writes code but cannot run the test, inspect the failure, and try again is a very fast autocomplete. The useful loop is change, verify, observe, correct. Tests, linters, builds, and small commits are not chores around agentic coding; they are the rails that make it work.</p>
+
+            <p>I am still experimenting with the right harnesses. That is probably why I enjoy this space so much: the model matters, but the system around the model is where engineering taste shows up.</p>
+        `,
+    },
+    "push-and-deploy-is-a-complicated-sentence": {
+        label: "Building Hostbox",
+        title: "“Push and deploy” is a surprisingly complicated sentence",
+        readTime: "5 min read",
+        description: "What building Hostbox taught me about the machinery hidden behind a simple deployment workflow.",
+        content: `
+            <p>The pitch for Hostbox is intentionally short: push code, get a URL, on your own server. The implementation has spent a lot of time reminding me how much work can hide inside eight words.</p>
+            <p>A deployment starts with a commit, but even that creates questions. Did we build the exact commit shown in the dashboard? What happens if the branch moves while a worker is cloning it? Can a cancelled build later report itself as failed? Simple product promises become state machines very quickly.</p>
+
+            <h2>A deployment is a chain of custody</h2>
+            <p>Hostbox has to accept an event, persist the job, fetch the intended source, run an isolated build, validate the output, put the artifact in the right place, update Caddy, and only then call the deployment ready. Every hand-off needs an identity and a recoverable state.</p>
+            <p>The happy path is important. The halfway path is where most of the design lives.</p>
+
+            <h2>Boring components are a feature</h2>
+            <p>I chose a Go control plane, SQLite in WAL mode, Docker for build isolation, and Caddy for routing and certificates. None of those choices are surprising on their own. Together they keep the operational model understandable: one small server, a database file, build containers that disappear, and a proxy that is very good at HTTPS.</p>
+
+            <h2>The button should stay simple</h2>
+            <p>Users should not need to think about worker pools, route reconciliation, commit verification, or crash recovery just to publish a static site. The system has to think about those things precisely so the user does not.</p>
+            <p>That is the kind of backend work I like: a lot of careful machinery in service of a sentence that stays short.</p>
+        `,
+    },
+    "learning-postgres-past-the-happy-path": {
+        label: "Learning in public",
+        title: "Learning Postgres past the happy path",
+        readTime: "3 min read",
+        description: "Moving from using PostgreSQL to understanding query plans, indexes, migrations, and production behaviour.",
+        content: `
+            <p>For a while, “I know Postgres” meant I could design a few tables, write joins, and connect an application without upsetting it too badly. That is useful. It is not the same as understanding the database.</p>
+            <p>Building AlgoMind has been pushing me past that comfortable layer. Review queues, user-scoped data, metrics, and histories make the difference between a query that returns the right result and one that keeps doing so as the data grows.</p>
+
+            <h2>Indexes are a conversation with the planner</h2>
+            <p>I used to think of an index as a speed switch: add one to the columns in a filter and the query becomes fast. Now I spend more time with <code>EXPLAIN (ANALYZE, BUFFERS)</code>, looking at what Postgres actually chose and asking why.</p>
+            <p>Sometimes the index is wrong. Sometimes the query shape is wrong. Sometimes the table is small enough that a sequential scan is exactly the sensible answer. The planner has opinions, and it usually has receipts.</p>
+
+            <h2>Schema changes are product changes</h2>
+            <p>Migrations are not just SQL files that make CI green. Defaults, constraints, backfills, lock time, and rollback behaviour all affect the application. I am learning to design them with the same care as an API change.</p>
+
+            <p>I am nowhere near done learning Postgres. That is the point. Databases get more interesting when they stop being a box under the API and start becoming a system worth understanding on its own.</p>
+        `,
     },
 };
 
 export function getStaticPaths() {
-    const posts = {
-        "why-i-chose-go-for-analytics": {},
-        "authentication-cookies-vs-jwts": {},
-        "deploying-on-vercel-with-namecheap": {},
-    };
-    return Object.keys(posts).map((id) => ({
-        params: { id },
-    }));
+    return [
+        "the-interesting-part-of-agentic-coding",
+        "push-and-deploy-is-a-complicated-sentence",
+        "learning-postgres-past-the-happy-path",
+    ].map((id) => ({ params: { id } }));
 }
 
 const { id } = Astro.params;
@@ -60,61 +83,29 @@ const post = postsData[id as string];
 if (!post) {
     return Astro.redirect("/writing");
 }
-
-const Icons = {
-    ArrowLeft: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
-};
 ---
 
-<Layout title={`${post.title} | Software Developer`}>
-    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
-        <a
-            href="/writing"
-            class="flex items-center gap-2 text-sm text-gray-400 hover:text-black transition-colors mb-12 group"
-        >
-            <span
-                class="group-hover:-translate-x-1 transition-transform"
-                set:html={Icons.ArrowLeft}
-            /> Back to writing
-        </a>
+<Layout title={`${post.title} — Vatsal Patel`} description={post.description}>
+    <div class="page-shell article-shell">
+        <a href="/writing" class="back-link">← Back to notes</a>
 
-        <article class="animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <header class="mb-10">
-                <div class="flex gap-4 text-xs font-mono text-gray-400 mb-4">
-                    <span>{post.date}</span>
-                    <span class="w-px h-4 bg-gray-300"></span>
+        <main class="article-page">
+            <header class="article-header">
+                <div class="post-meta">
+                    <span>{post.label}</span>
                     <span>{post.readTime}</span>
                 </div>
-                <h1
-                    class="text-3xl md:text-4xl font-bold text-gray-900 mb-8 leading-tight"
-                >
-                    {post.title}
-                </h1>
+                <h1>{post.title}</h1>
+                <p>{post.description}</p>
             </header>
-            <div
-                class="prose prose-stone prose-lg max-w-none text-gray-700 leading-loose"
-                set:html={post.content}
-            />
-        </article>
 
-        <hr class="my-12 border-gray-200" />
+            <article class="article-body" set:html={post.content} />
 
-        <div
-            class="flex justify-between items-center bg-gray-50 p-6 rounded-lg"
-        >
-            <div>
-                <p class="text-sm font-semibold text-gray-900">Enjoyed this?</p>
-                <p class="text-xs text-gray-500 mt-1">
-                    Check out my other articles.
-                </p>
-            </div>
-            <a
-                href="/writing"
-                class="text-sm border border-gray-300 px-4 py-2 rounded bg-white hover:bg-gray-50 transition-colors"
-            >
-                Back to Writing
-            </a>
-        </div>
+            <aside class="article-end">
+                <p>That’s the note. The experiments are still running.</p>
+                <a href="/projects">See the projects →</a>
+            </aside>
+        </main>
 
         <Footer />
     </div>
