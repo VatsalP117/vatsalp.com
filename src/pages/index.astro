@@ -5,58 +5,78 @@ import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Layout title="Software Developer">
-    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+<Layout
+    title="Vatsal Patel — Backend developer & systems tinkerer"
+    description="Vatsal Patel builds backend systems in Go, learns databases by using them, and experiments with AI coding agents."
+>
+    <div class="page-shell">
         <Header currentPage="about" />
         <Navigation currentPage="about" />
 
-        <main
-            class="min-h-[300px] animate-in fade-in slide-in-from-bottom-2 duration-500"
-        >
-            <section class="space-y-8">
-                <div>
-                    <h2 class="text-lg font-semibold text-gray-900 mb-4">
-                        About
-                    </h2>
-                    <p class="text-gray-600 leading-relaxed">
-                        I'm a software developer with a focus on building
-                        performant backend systems and intuitive user
-                        interfaces. My work spans from low-level systems
-                        programming to modern web applications.
-                    </p>
-                </div>
+        <main class="page-content">
+            <section class="prose-section intro-section">
+                <h2>Hey, I’m Vatsal.</h2>
+                <p>
+                    I like the parts of software that sit quietly behind the screen:
+                    APIs, queues, databases, deployment pipelines, and all the small
+                    decisions that keep a system boring in production. Go is usually
+                    where I feel at home. I’m also getting properly comfortable with
+                    PostgreSQL—indexes, query plans, migrations, and the other things
+                    that make “just save it in the database” an adventurous sentence.
+                </p>
+                <p>
+                    The rabbit hole I enjoy most right now is agentic coding. I spend
+                    a slightly unreasonable amount of time improving prompts, context,
+                    harnesses, feedback loops, and guardrails so agents can do real
+                    engineering work. The code generation is neat; making the whole
+                    system reliable is the interesting bit.
+                </p>
+            </section>
 
-                <div>
-                    <h3
-                        class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider"
-                    >
-                        Currently
-                    </h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Building <span class="font-medium text-gray-900"
-                            >Iris Analytics</span
-                        > — a lightweight, privacy-focused web analytics platform.
-                        The goal is to provide meaningful insights without the complexity
-                        of traditional analytics tools.
-                    </p>
+            <section class="prose-section">
+                <div class="section-heading">
+                    <p class="eyebrow">Right now</p>
+                    <h2>Building, breaking, learning.</h2>
                 </div>
+                <div class="now-list">
+                    <div>
+                        <span class="list-marker">01</span>
+                        <p>
+                            Building <a href="/projects#hostbox">Hostbox</a>, a self-hostable
+                            deployment platform with a Go control plane, Docker builds,
+                            and Caddy doing the HTTPS magic.
+                        </p>
+                    </div>
+                    <div>
+                        <span class="list-marker">02</span>
+                        <p>
+                            Growing <a href="/projects#algomind">AlgoMind</a> and
+                            <a href="/projects#iris">Iris Analytics</a> while learning more
+                            about Postgres, observability, and systems that survive contact
+                            with actual users.
+                        </p>
+                    </div>
+                    <div>
+                        <span class="list-marker">03</span>
+                        <p>
+                            Experimenting with coding agents and the infrastructure around
+                            them: better context, smaller tasks, useful checks, and fewer
+                            “looks good to me” moments from code that has not run.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-                <div>
-                    <h3
-                        class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider"
-                    >
-                        Previously
-                    </h3>
-                    <ul class="space-y-2 text-gray-600">
-                        <li>
-                            • Developed horoscope platforms with optimized SEO
-                        </li>
-                        <li>• Built PWAs with offline-first architecture</li>
-                        <li>
-                            • Worked on authentication systems and API design
-                        </li>
-                    </ul>
-                </div>
+            <section class="prose-section note-card">
+                <p class="eyebrow">The weekend lab</p>
+                <p>
+                    I also build small tools for problems I happen to have that week:
+                    a local Reddit research pipeline, an AirPods posture tracker, a
+                    personal preference layer for coding agents, and a second brain in
+                    Go. Some solve the original problem. Some create a much more
+                    interesting one. Fair trade.
+                </p>
+                <a href="/projects#weekend-lab" class="text-link">See what escaped the lab →</a>
             </section>
         </main>
 

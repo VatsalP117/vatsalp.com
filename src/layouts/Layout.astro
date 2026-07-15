@@ -1,12 +1,14 @@
 ---
-
-import '../styles/global.css'
+import "../styles/global.css";
 interface Props {
 	title: string;
 	description?: string;
 }
 
-const { title, description = "Software Developer building performant backend systems." } = Astro.props;
+const {
+	title,
+	description = "Vatsal Patel builds backend systems, useful tools, and experiments with agentic coding.",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -15,21 +17,26 @@ const { title, description = "Software Developer building performant backend sys
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#f7f5ef" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-        <!-- Preload fonts if necessary, otherwise system fonts are used for max performance -->
+		<!-- Preload fonts if necessary, otherwise system fonts are used for max performance -->
 	</head>
-	<body class="bg-[#FAFAFA] text-[#111111] font-sans antialiased selection:bg-gray-200 min-h-screen">
+	<body>
 		<slot />
+		<script>
+			import { Iris } from "iris-analytics";
+
+			const host = import.meta.env.PUBLIC_IRIS_HOST;
+			if (host) {
+				const iris = new Iris({ host, siteId: "vatsalp.com" });
+				iris.start();
+			}
+		</script>
 	</body>
 </html>
-
-<style is:global>
-    /* Ensure you have @tailwind directives in your global css or 
-       astro.config integration. 
-    */
-    html {
-        scroll-behavior: smooth;
-    }
-</style>
