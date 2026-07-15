@@ -9,7 +9,7 @@ const posts = [
         id: "the-interesting-part-of-agentic-coding",
         label: "Agentic coding",
         title: "The interesting part of agentic coding is the harness",
-        readTime: "4 min",
+        readTime: "4 min read",
         excerpt:
             "Code generation is the flashy bit. Context, boundaries, verification, and feedback loops are what make an agent useful twice.",
     },
@@ -17,7 +17,7 @@ const posts = [
         id: "push-and-deploy-is-a-complicated-sentence",
         label: "Building Hostbox",
         title: "“Push and deploy” is a surprisingly complicated sentence",
-        readTime: "5 min",
+        readTime: "5 min read",
         excerpt:
             "A deployment button hides commit identity, build isolation, state transitions, routing, logs, and a lot of ways to fail halfway through.",
     },
@@ -25,7 +25,7 @@ const posts = [
         id: "learning-postgres-past-the-happy-path",
         label: "Learning in public",
         title: "Learning Postgres past the happy path",
-        readTime: "3 min",
+        readTime: "3 min read",
         excerpt:
             "I knew how to put data into Postgres. I’m learning how to understand what it does after that—and why a query changes its mind.",
     },
@@ -36,27 +36,30 @@ const posts = [
     title="Notes — Vatsal Patel"
     description="Notes by Vatsal Patel on backend systems, Postgres, deployment infrastructure, and agentic coding."
 >
-    <div class="page-shell">
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
         <Header currentPage="writing" />
         <Navigation currentPage="writing" />
 
-        <main class="page-content notes-list">
-            {
-                posts.map((post, index) => (
-                    <a href={`/writing/${post.id}`} class="note-row">
-                        <span class="note-number">0{index + 1}</span>
-                        <div>
-                            <div class="post-meta">
+        <main class="min-h-[300px]">
+            <div class="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+                {
+                    posts.map((post) => (
+                        <a
+                            href={`/writing/${post.id}`}
+                            class="group py-2 hover:bg-gray-50 -mx-4 px-4 rounded-lg transition-colors block"
+                        >
+                            <div class="flex justify-between items-baseline gap-4 mb-1 text-xs text-gray-400 font-mono">
                                 <span>{post.label}</span>
                                 <span>{post.readTime}</span>
                             </div>
-                            <h2>{post.title}</h2>
-                            <p>{post.excerpt}</p>
-                        </div>
-                        <span class="note-arrow" aria-hidden="true">→</span>
-                    </a>
-                ))
-            }
+                            <h2 class="font-medium text-lg mb-2 text-gray-900 group-hover:text-blue-600 transition-colors">
+                                {post.title}
+                            </h2>
+                            <p class="text-sm text-gray-500 leading-relaxed">{post.excerpt}</p>
+                        </a>
+                    ))
+                }
+            </div>
         </main>
 
         <Footer />

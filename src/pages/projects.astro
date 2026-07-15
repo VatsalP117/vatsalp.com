@@ -8,45 +8,24 @@ const featuredProjects = [
     {
         id: "hostbox",
         title: "Hostbox",
-        label: "Deployments on your own server",
         description:
-            "A self-hostable deployment platform: push code, get a URL, keep the server. I’m building the Go control plane that coordinates isolated Docker builds, GitHub preview deployments, Caddy routing and TLS, live logs, rollbacks, and a CLI. It is my favourite kind of project—the happy path looks simple because the machinery underneath is not.",
-        details: [
-            "Single Go control plane",
-            "Docker build workers",
-            "Caddy + automatic HTTPS",
-            "SQLite in WAL mode",
-        ],
+            "A self-hostable deployment platform: push code, get a URL, keep the server. I’m building the Go control plane that coordinates isolated Docker builds, GitHub preview deployments, Caddy routing and TLS, live logs, rollbacks, and a CLI. The happy path looks simple because the machinery underneath is not.",
         tags: ["Go", "Docker", "Caddy", "SQLite"],
         link: "https://github.com/VatsalP117/hostbox",
     },
     {
         id: "algomind",
         title: "AlgoMind",
-        label: "Make solved problems stay solved",
         description:
             "A spaced-repetition tool for software engineers who have solved the same binary-search problem three times and would prefer not to make it four. It schedules LeetCode problems and algorithm concepts based on recall, with a Chrome extension for quick capture and optional AI-generated hints.",
-        details: [
-            "Adaptive review scheduling",
-            "PostgreSQL-backed Go API",
-            "LeetCode capture extension",
-            "AI-assisted hints",
-        ],
         tags: ["Go", "PostgreSQL", "Next.js", "Chrome MV3"],
         link: "https://github.com/VatsalP117/algomind",
     },
     {
         id: "iris",
         title: "Iris Analytics",
-        label: "Useful analytics, less surveillance",
         description:
-            "A small, self-hosted web analytics platform with a Go backend, React dashboard, and published TypeScript SDK. Iris tracks the useful things—pages, referrers, sessions, and web vitals—without cookies or a permanent visitor profile. This site is also its testing ground, which feels appropriately recursive.",
-        details: [
-            "Privacy-friendly visitor IDs",
-            "Tiny client SDK",
-            "Self-hosted dashboard",
-            "Event batching + web vitals",
-        ],
+            "A small, self-hosted web analytics platform with a Go backend, React dashboard, and TypeScript SDK. Iris tracks useful things like pages, referrers, sessions, and web vitals without cookies or a permanent visitor profile. This site is also its testing ground, which feels appropriately recursive.",
         tags: ["Go", "SQLite", "React", "TypeScript"],
         link: "https://github.com/VatsalP117/iris",
     },
@@ -55,22 +34,22 @@ const featuredProjects = [
 const labProjects = [
     {
         title: "Argus",
-        description: "A local-first Reddit research pipeline using Go, DuckDB, Parquet, and reproducible evidence exports.",
+        description: "A local-first Reddit research pipeline using Go, DuckDB, and reproducible evidence exports.",
         link: "https://github.com/VatsalP117/argus",
     },
     {
         title: "Atlas",
-        description: "A macOS posture companion that uses AirPods motion data, because apparently my headphones can also judge how I sit.",
+        description: "A macOS posture companion that uses AirPods motion data, because apparently my headphones can judge how I sit.",
         link: "https://github.com/VatsalP117/atlas-macOS",
     },
     {
         title: "DevPrefs",
-        description: "A private preference layer that helps coding agents remember how you like to work—carefully, and only after approval.",
+        description: "A private preference layer that helps coding agents remember how you like to work.",
         link: "https://github.com/VatsalP117/devprefs",
     },
     {
         title: "Course Note Copilot",
-        description: "A local-first desktop study companion that turns course evidence into durable notes, citations, and Anki exports.",
+        description: "A local-first study companion that turns course evidence into durable notes and Anki exports.",
         link: "https://github.com/VatsalP117/course-note-copilot",
     },
 ];
@@ -80,59 +59,65 @@ const labProjects = [
     title="Projects — Vatsal Patel"
     description="Selected backend, infrastructure, analytics, and AI projects by Vatsal Patel."
 >
-    <div class="page-shell">
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
         <Header currentPage="projects" />
         <Navigation currentPage="projects" />
 
-        <main class="page-content">
-            <div class="featured-projects">
+        <main class="min-h-[300px] animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <div class="space-y-12">
                 {
-                    featuredProjects.map((project, index) => (
-                        <article class="project" id={project.id}>
-                            <div class="project-meta">
-                                <p class="eyebrow">0{index + 1} · {project.label}</p>
+                    featuredProjects.map((project) => (
+                        <article id={project.id} class="scroll-mt-24">
+                            <div class="flex justify-between items-baseline gap-4 mb-3">
+                                <h2 class="font-medium text-lg text-gray-900">{project.title}</h2>
                                 <a
                                     href={project.link}
                                     target="_blank"
                                     rel="noreferrer"
-                                    class="project-link"
-                                    aria-label={`View ${project.title} on GitHub`}
+                                    class="text-xs text-gray-400 hover:text-black transition-colors shrink-0"
                                 >
                                     GitHub ↗
                                 </a>
                             </div>
-                            <h2>{project.title}</h2>
-                            <p class="project-description">{project.description}</p>
-                            <ul class="detail-grid" aria-label={`${project.title} highlights`}>
-                                {project.details.map((detail) => <li>{detail}</li>)}
-                            </ul>
-                            <div class="tag-list" aria-label="Technologies used">
-                                {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                {project.description}
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                {project.tags.map((tag) => (
+                                    <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded-md">
+                                        {tag}
+                                    </span>
+                                ))}
                             </div>
                         </article>
                     ))
                 }
             </div>
 
-            <section class="lab-section" id="weekend-lab">
-                <div class="section-heading">
-                    <p class="eyebrow">The weekend lab</p>
-                    <h2>Smaller tools, same curiosity.</h2>
-                </div>
-                <p class="lab-intro">
-                    Not everything needs to become a startup. Sometimes I build a thing
-                    because I want to understand the stack, fix one oddly specific
-                    annoyance, or see whether an idea survives Sunday evening.
+            <section id="weekend-lab" class="scroll-mt-24 mt-16 pt-12 border-t border-gray-200">
+                <h2 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wider">
+                    Weekend projects
+                </h2>
+                <p class="text-sm text-gray-500 leading-relaxed mb-8">
+                    Smaller tools for learning a stack, fixing an oddly specific annoyance,
+                    or finding out whether an idea survives Sunday evening.
                 </p>
-                <div class="lab-grid">
+                <div class="space-y-6">
                     {
                         labProjects.map((project) => (
-                            <a href={project.link} target="_blank" rel="noreferrer" class="lab-card">
-                                <div>
-                                    <h3>{project.title}</h3>
-                                    <span aria-hidden="true">↗</span>
+                            <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                class="group block"
+                            >
+                                <div class="flex justify-between gap-4 mb-1">
+                                    <h3 class="text-sm font-medium text-gray-900 group-hover:underline underline-offset-4">
+                                        {project.title}
+                                    </h3>
+                                    <span class="text-gray-300 group-hover:text-gray-600">↗</span>
                                 </div>
-                                <p>{project.description}</p>
+                                <p class="text-sm text-gray-500 leading-relaxed">{project.description}</p>
                             </a>
                         ))
                     }
@@ -141,9 +126,9 @@ const labProjects = [
                     href="https://github.com/VatsalP117?tab=repositories"
                     target="_blank"
                     rel="noreferrer"
-                    class="all-projects-link"
+                    class="inline-block mt-10 text-sm text-gray-400 hover:text-black transition-colors"
                 >
-                    Browse the rest of the repository garden →
+                    View the rest on GitHub →
                 </a>
             </section>
         </main>

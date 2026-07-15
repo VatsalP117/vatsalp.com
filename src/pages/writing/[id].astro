@@ -86,25 +86,40 @@ if (!post) {
 ---
 
 <Layout title={`${post.title} — Vatsal Patel`} description={post.description}>
-    <div class="page-shell article-shell">
-        <a href="/writing" class="back-link">← Back to notes</a>
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+        <a
+            href="/writing"
+            class="inline-block text-sm text-gray-400 hover:text-black transition-colors mb-12"
+        >
+            ← Back to notes
+        </a>
 
-        <main class="article-page">
-            <header class="article-header">
-                <div class="post-meta">
+        <main>
+            <header class="mb-10">
+                <div class="flex gap-4 text-xs font-mono text-gray-400 mb-4">
                     <span>{post.label}</span>
+                    <span class="w-px h-4 bg-gray-300"></span>
                     <span>{post.readTime}</span>
                 </div>
-                <h1>{post.title}</h1>
-                <p>{post.description}</p>
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5 leading-tight">
+                    {post.title}
+                </h1>
+                <p class="text-gray-500 leading-relaxed">{post.description}</p>
             </header>
 
-            <article class="article-body" set:html={post.content} />
+            <article
+                class="text-gray-700 leading-loose [&_p]:mb-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-gray-900 [&_code]:font-mono [&_code]:text-sm [&_code]:bg-gray-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded"
+                set:html={post.content}
+            />
 
-            <aside class="article-end">
-                <p>That’s the note. The experiments are still running.</p>
-                <a href="/projects">See the projects →</a>
-            </aside>
+            <hr class="my-12 border-gray-200" />
+
+            <div class="flex justify-between items-center gap-4 bg-gray-50 p-6 rounded-lg">
+                <p class="text-sm text-gray-500">The experiments are still running.</p>
+                <a href="/projects" class="text-sm text-gray-900 hover:underline shrink-0">
+                    See projects →
+                </a>
+            </div>
         </main>
 
         <Footer />
