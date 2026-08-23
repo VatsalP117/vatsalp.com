@@ -1,23 +1,170 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+    --page: #f8f7f3;
+    --ink: #171717;
+    --wash: rgba(255, 255, 255, 0.62);
+    --selection: #e6e0d5;
+    --focus: rgba(23, 23, 23, 0.72);
+    --row-accent: #525252;
+    --note-accent: #73716c;
+    --motion-fast: 180ms;
+    --motion-slow: 420ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+    --page: #0a0a09;
+    --ink: #f2f0eb;
+    --wash: rgba(255, 255, 255, 0.035);
+    --selection: #40352a;
+    --focus: rgba(245, 242, 235, 0.72);
+    --row-accent: #d6d3d1;
+    --note-accent: #78716c;
+}
 
 html {
     scroll-behavior: smooth;
+    background: var(--page);
 }
 
 body {
     margin: 0;
-    background: #fafafa;
-    color: #111111;
+    background: var(--page);
+    color: var(--ink);
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
 }
 
 ::selection {
-    background: #e5e7eb;
+    background: var(--selection);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.page-enter {
+    animation: page-enter var(--motion-slow) var(--ease-out) both;
+}
+
+.stagger-list > * {
+    animation: item-enter var(--motion-slow) var(--ease-out) both;
+}
+
+.stagger-list > *:nth-child(2) { animation-delay: 55ms; }
+.stagger-list > *:nth-child(3) { animation-delay: 110ms; }
+.stagger-list > *:nth-child(4) { animation-delay: 165ms; }
+
+.subtle-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: color var(--motion-fast) ease, background-size var(--motion-fast) var(--ease-out);
+}
+
+.subtle-link:hover,
+.subtle-link:focus-visible {
+    background-size: 100% 1px;
+}
+
+.nav-active-indicator {
+    transform-origin: left;
+    animation: line-in 360ms var(--ease-out) both;
+}
+
+.interactive-row {
+    position: relative;
+    isolation: isolate;
+}
+
+.interactive-row::before {
+    position: absolute;
+    inset: -0.5rem -1rem;
+    z-index: -1;
+    border-radius: 0.6rem;
+    background: var(--wash);
+    content: "";
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out);
+}
+
+.interactive-row:hover::before,
+.interactive-row:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.interactive-row .row-title,
+.interactive-row .row-arrow {
+    transition: transform var(--motion-fast) var(--ease-out), color var(--motion-fast) ease;
+}
+
+.interactive-row:hover .row-title,
+.interactive-row:focus-visible .row-title {
+    transform: translateX(3px);
+}
+
+.interactive-row:hover .row-arrow,
+.interactive-row:focus-visible .row-arrow {
+    color: var(--row-accent);
+    transform: translate(2px, -2px);
+}
+
+.note-row::after {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: -1rem;
+    width: 2px;
+    border-radius: 999px;
+    background: var(--note-accent);
+    content: "";
+    opacity: 0;
+    transform: scaleY(0.4);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out);
+}
+
+.note-row:hover::after,
+.note-row:focus-visible::after {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+@keyframes page-enter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes item-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes line-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

@@ -13,11 +13,11 @@ import Footer from "../components/Footer.astro";
         <Header currentPage="about" />
         <Navigation currentPage="about" />
 
-        <main class="min-h-[300px] animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <section class="space-y-10">
+        <main class="min-h-[300px] page-enter">
+            <section class="space-y-10 stagger-list">
                 <div>
-                    <h2 class="text-lg font-semibold text-gray-900 mb-4">About</h2>
-                    <div class="space-y-4 text-gray-600 leading-relaxed">
+                    <h2 class="text-lg font-semibold text-gray-900 mb-4 dark:text-stone-100">About</h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed dark:text-stone-400">
                         <p>
                             I like the parts of software that sit quietly behind the
                             screen: APIs, queues, databases, deployment pipelines, and
@@ -40,20 +40,20 @@ import Footer from "../components/Footer.astro";
                 </div>
 
                 <div>
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider dark:text-stone-100">
                         Currently
                     </h3>
-                    <ul class="space-y-3 text-gray-600 leading-relaxed">
-                        <li>
-                            Building <a href="/projects#hostbox" class="font-medium text-gray-900 hover:underline">Hostbox</a>,
+                    <ul class="space-y-3 text-gray-600 leading-relaxed border-l border-black/10 pl-5 dark:border-white/10 dark:text-stone-400">
+                        <li class="relative before:absolute before:-left-[23px] before:top-[0.72em] before:h-1 before:w-1 before:rounded-full before:bg-gray-400 dark:before:bg-stone-600">
+                            Building <a href="/projects#hostbox" class="subtle-link font-medium text-gray-900 dark:text-stone-100">Hostbox</a>,
                             a self-hostable deployment platform with a Go control plane.
                         </li>
-                        <li>
-                            Growing <a href="/projects#algomind" class="font-medium text-gray-900 hover:underline">AlgoMind</a>
-                            and <a href="/projects#iris" class="font-medium text-gray-900 hover:underline">Iris Analytics</a>
+                        <li class="relative before:absolute before:-left-[23px] before:top-[0.72em] before:h-1 before:w-1 before:rounded-full before:bg-gray-400 dark:before:bg-stone-600">
+                            Growing <a href="/projects#algomind" class="subtle-link font-medium text-gray-900 dark:text-stone-100">AlgoMind</a>
+                            and <a href="/projects#iris" class="subtle-link font-medium text-gray-900 dark:text-stone-100">Iris Analytics</a>
                             while learning more about Postgres and observability.
                         </li>
-                        <li>
+                        <li class="relative before:absolute before:-left-[23px] before:top-[0.72em] before:h-1 before:w-1 before:rounded-full before:bg-gray-400 dark:before:bg-stone-600">
                             Experimenting with coding agents: better context, smaller
                             tasks, useful checks, and fewer “looks good to me” moments
                             from code that has not run.
@@ -62,14 +62,14 @@ import Footer from "../components/Footer.astro";
                 </div>
 
                 <div>
-                    <h3 class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-3 uppercase tracking-wider dark:text-stone-100">
                         On weekends
                     </h3>
-                    <p class="text-gray-600 leading-relaxed">
+                    <p class="text-gray-600 leading-relaxed dark:text-stone-400">
                         I build small tools for problems I happen to have that week.
                         Some solve the original problem. Some create a much more
                         interesting one. Fair trade.
-                        <a href="/projects#weekend-lab" class="text-gray-900 hover:underline">See the experiments →</a>
+                        <a href="/projects#weekend-lab" class="subtle-link text-gray-900 dark:text-stone-100">See the experiments →</a>
                     </p>
                 </div>
             </section>

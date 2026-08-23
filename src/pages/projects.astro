@@ -63,28 +63,28 @@ const labProjects = [
         <Header currentPage="projects" />
         <Navigation currentPage="projects" />
 
-        <main class="min-h-[300px] animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <div class="space-y-12">
+        <main class="min-h-[300px] page-enter">
+            <div class="space-y-12 stagger-list">
                 {
                     featuredProjects.map((project) => (
-                        <article id={project.id} class="scroll-mt-24">
+                        <article id={project.id} class="interactive-row scroll-mt-24">
                             <div class="flex justify-between items-baseline gap-4 mb-3">
-                                <h2 class="font-medium text-lg text-gray-900">{project.title}</h2>
+                                <h2 class="row-title font-medium text-lg text-gray-900 dark:text-stone-100">{project.title}</h2>
                                 <a
                                     href={project.link}
                                     target="_blank"
                                     rel="noreferrer"
-                                    class="text-xs text-gray-400 hover:text-black transition-colors shrink-0"
+                                    class="subtle-link text-xs text-gray-400 hover:text-black shrink-0 dark:text-[#817B76] dark:hover:text-stone-100"
                                 >
                                     GitHub ↗
                                 </a>
                             </div>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4 dark:text-stone-400">
                                 {project.description}
                             </p>
                             <div class="flex flex-wrap gap-2">
                                 {project.tags.map((tag) => (
-                                    <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 bg-gray-100 px-2 py-1 rounded-md">
+                                    <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 bg-black/[0.035] border border-black/[0.055] px-2 py-1 rounded-md transition-[background-color,border-color,color] duration-200 hover:bg-white hover:border-black/10 hover:text-gray-700 dark:bg-white/[0.035] dark:border-white/[0.07] dark:text-[#817B76] dark:hover:bg-white/[0.07] dark:hover:border-white/15 dark:hover:text-stone-300">
                                         {tag}
                                     </span>
                                 ))}
@@ -94,30 +94,30 @@ const labProjects = [
                 }
             </div>
 
-            <section id="weekend-lab" class="scroll-mt-24 mt-16 pt-12 border-t border-gray-200">
-                <h2 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wider">
+            <section id="weekend-lab" class="scroll-mt-24 mt-16 pt-12 border-t border-gray-200 dark:border-white/10">
+                <h2 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wider dark:text-stone-100">
                     Weekend projects
                 </h2>
-                <p class="text-sm text-gray-500 leading-relaxed mb-8">
+                <p class="text-sm text-gray-500 leading-relaxed mb-8 dark:text-[#817B76]">
                     Smaller tools for learning a stack, fixing an oddly specific annoyance,
                     or finding out whether an idea survives Sunday evening.
                 </p>
-                <div class="space-y-6">
+                <div class="space-y-6 stagger-list">
                     {
                         labProjects.map((project) => (
                             <a
                                 href={project.link}
                                 target="_blank"
                                 rel="noreferrer"
-                                class="group block"
+                                class="interactive-row group block"
                             >
                                 <div class="flex justify-between gap-4 mb-1">
-                                    <h3 class="text-sm font-medium text-gray-900 group-hover:underline underline-offset-4">
+                                    <h3 class="row-title text-sm font-medium text-gray-900 dark:text-stone-100">
                                         {project.title}
                                     </h3>
-                                    <span class="text-gray-300 group-hover:text-gray-600">↗</span>
+                                    <span class="row-arrow text-gray-300 dark:text-[#817B76]">↗</span>
                                 </div>
-                                <p class="text-sm text-gray-500 leading-relaxed">{project.description}</p>
+                                <p class="text-sm text-gray-500 leading-relaxed dark:text-[#817B76]">{project.description}</p>
                             </a>
                         ))
                     }
@@ -126,7 +126,7 @@ const labProjects = [
                     href="https://github.com/VatsalP117?tab=repositories"
                     target="_blank"
                     rel="noreferrer"
-                    class="inline-block mt-10 text-sm text-gray-400 hover:text-black transition-colors"
+                    class="subtle-link inline-block mt-10 text-sm text-gray-400 hover:text-black dark:text-[#817B76] dark:hover:text-stone-100"
                 >
                     View the rest on GitHub →
                 </a>
