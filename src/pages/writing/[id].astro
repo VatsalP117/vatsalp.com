@@ -1,125 +1,87 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-
-const postsData: Record<
-    string,
-    { label: string; title: string; readTime: string; description: string; content: string }
-> = {
-    "the-interesting-part-of-agentic-coding": {
-        label: "Agentic coding",
-        title: "The interesting part of agentic coding is the harness",
-        readTime: "4 min read",
-        description: "Why context, boundaries, checks, and feedback loops matter more than watching an AI agent type quickly.",
-        content: `
-            <p>Watching an agent turn a prompt into a pile of code is still a little magical. It is also the least interesting part once you try to use agents for real work.</p>
-            <p>The hard question is not “can it write this function?” It usually can. The question is whether it can understand the job, make a sensible change inside an existing codebase, prove that the change works, and leave the repository in a state that another human—or agent—can pick up.</p>
-
-            <h2>Good context beats a heroic prompt</h2>
-            <p>I get better results when the repository explains itself: small architecture notes, useful commands, clear ownership boundaries, and examples of the patterns already in use. A giant one-off prompt can compensate for missing context, but only once. Good project context keeps paying rent.</p>
-
-            <h2>Boundaries make agents more capable</h2>
-            <p>“Do whatever you think is best” sounds freeing, but it quietly hands the agent a huge decision tree. A clear scope, a definition of done, and a few explicit non-goals let it spend more effort on the engineering instead of guessing what I meant.</p>
-
-            <h2>The checks are part of the product</h2>
-            <p>An agent that writes code but cannot run the test, inspect the failure, and try again is a very fast autocomplete. The useful loop is change, verify, observe, correct. Tests, linters, builds, and small commits are not chores around agentic coding; they are the rails that make it work.</p>
-
-            <p>I am still experimenting with the right harnesses. That is probably why I enjoy this space so much: the model matters, but the system around the model is where engineering taste shows up.</p>
-        `,
-    },
-    "push-and-deploy-is-a-complicated-sentence": {
-        label: "Building Hostbox",
-        title: "“Push and deploy” is a surprisingly complicated sentence",
-        readTime: "5 min read",
-        description: "What building Hostbox taught me about the machinery hidden behind a simple deployment workflow.",
-        content: `
-            <p>The pitch for Hostbox is intentionally short: push code, get a URL, on your own server. The implementation has spent a lot of time reminding me how much work can hide inside eight words.</p>
-            <p>A deployment starts with a commit, but even that creates questions. Did we build the exact commit shown in the dashboard? What happens if the branch moves while a worker is cloning it? Can a cancelled build later report itself as failed? Simple product promises become state machines very quickly.</p>
-
-            <h2>A deployment is a chain of custody</h2>
-            <p>Hostbox has to accept an event, persist the job, fetch the intended source, run an isolated build, validate the output, put the artifact in the right place, update Caddy, and only then call the deployment ready. Every hand-off needs an identity and a recoverable state.</p>
-            <p>The happy path is important. The halfway path is where most of the design lives.</p>
-
-            <h2>Boring components are a feature</h2>
-            <p>I chose a Go control plane, SQLite in WAL mode, Docker for build isolation, and Caddy for routing and certificates. None of those choices are surprising on their own. Together they keep the operational model understandable: one small server, a database file, build containers that disappear, and a proxy that is very good at HTTPS.</p>
-
-            <h2>The button should stay simple</h2>
-            <p>Users should not need to think about worker pools, route reconciliation, commit verification, or crash recovery just to publish a static site. The system has to think about those things precisely so the user does not.</p>
-            <p>That is the kind of backend work I like: a lot of careful machinery in service of a sentence that stays short.</p>
-        `,
-    },
-    "learning-postgres-past-the-happy-path": {
-        label: "Learning in public",
-        title: "Learning Postgres past the happy path",
-        readTime: "3 min read",
-        description: "Moving from using PostgreSQL to understanding query plans, indexes, migrations, and production behaviour.",
-        content: `
-            <p>For a while, “I know Postgres” meant I could design a few tables, write joins, and connect an application without upsetting it too badly. That is useful. It is not the same as understanding the database.</p>
-            <p>Building AlgoMind has been pushing me past that comfortable layer. Review queues, user-scoped data, metrics, and histories make the difference between a query that returns the right result and one that keeps doing so as the data grows.</p>
-
-            <h2>Indexes are a conversation with the planner</h2>
-            <p>I used to think of an index as a speed switch: add one to the columns in a filter and the query becomes fast. Now I spend more time with <code>EXPLAIN (ANALYZE, BUFFERS)</code>, looking at what Postgres actually chose and asking why.</p>
-            <p>Sometimes the index is wrong. Sometimes the query shape is wrong. Sometimes the table is small enough that a sequential scan is exactly the sensible answer. The planner has opinions, and it usually has receipts.</p>
-
-            <h2>Schema changes are product changes</h2>
-            <p>Migrations are not just SQL files that make CI green. Defaults, constraints, backfills, lock time, and rollback behaviour all affect the application. I am learning to design them with the same care as an API change.</p>
-
-            <p>I am nowhere near done learning Postgres. That is the point. Databases get more interesting when they stop being a box under the API and start becoming a system worth understanding on its own.</p>
-        `,
-    },
-};
+import { writingPosts } from "../../data/writing";
+import type { WritingPost } from "../../data/writing";
+import { getProjectBySlug } from "../../data/projects";
 
 export function getStaticPaths() {
-    return [
-        "the-interesting-part-of-agentic-coding",
-        "push-and-deploy-is-a-complicated-sentence",
-        "learning-postgres-past-the-happy-path",
-    ].map((id) => ({ params: { id } }));
+    return writingPosts.map((post) => ({
+        params: { id: post.id },
+        props: { post },
+    }));
 }
 
-const { id } = Astro.params;
-const post = postsData[id as string];
-
-if (!post) {
-    return Astro.redirect("/writing");
+interface Props {
+    post: WritingPost;
 }
+
+const { post } = Astro.props;
+const relatedProject = post.relatedProjectSlug
+    ? getProjectBySlug(post.relatedProjectSlug)
+    : undefined;
 ---
 
-<Layout title={`${post.title} — Vatsal Patel`} description={post.description}>
-    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
-        <a
-            href="/writing/"
-            class="subtle-link inline-block text-sm text-gray-400 hover:text-black mb-12 dark:text-[#817B76] dark:hover:text-stone-100"
-        >
-            ← Back to notes
-        </a>
+<Layout title={`${post.title} | Vatsal Patel`} description={post.description}>
+    <div class="max-w-[640px] mx-auto px-6 py-12 md:py-20">
+        <Header currentPage="writing" />
 
-        <main class="page-enter">
-            <header class="mb-10">
-                <div class="flex gap-4 text-xs font-mono text-gray-400 mb-4 dark:text-[#817B76]">
-                    <span>{post.label}</span>
-                    <span class="w-px h-4 bg-gray-300 dark:bg-white/15"></span>
+        <main id="main-content" tabindex="-1" class="page-enter">
+            <a
+                href="/writing/"
+                class="subtle-link inline-block text-sm text-gray-500 hover:text-black mb-8 dark:text-[#817B76] dark:hover:text-stone-100"
+            >
+                ← Writing
+            </a>
+
+            <header class="pb-8 mb-10 border-b border-black/10 dark:border-white/10">
+                <div
+                    class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-gray-500 mb-4 dark:text-[#817B76]"
+                >
+                    <span>{post.topic}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{post.date}</span>
+                    <span aria-hidden="true">·</span>
                     <span>{post.readTime}</span>
                 </div>
-                <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5 leading-tight dark:text-stone-100">
+                <h1
+                    class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight tracking-tight dark:text-stone-100"
+                >
                     {post.title}
                 </h1>
-                <p class="text-gray-500 leading-relaxed dark:text-[#817B76]">{post.description}</p>
+                <p class="text-sm sm:text-[15px] text-gray-500 leading-relaxed dark:text-stone-400">
+                    {post.excerpt}
+                </p>
             </header>
 
-            <article
-                class="text-gray-700 leading-loose [&_p]:mb-6 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-gray-900 [&_code]:font-mono [&_code]:text-sm [&_code]:bg-gray-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded dark:text-stone-300 dark:[&_h2]:text-stone-100 dark:[&_code]:bg-white/[0.07]"
-                set:html={post.content}
-            />
+            <article class="article-prose" set:html={post.content} />
 
-            <hr class="my-12 border-gray-200 dark:border-white/10" />
-
-            <div class="flex justify-between items-center gap-4 bg-gray-50 p-6 rounded-lg dark:bg-white/[0.035]">
-                <p class="text-sm text-gray-500 dark:text-[#817B76]">The experiments are still running.</p>
-                <a href="/projects/" class="subtle-link text-sm text-gray-900 shrink-0 dark:text-stone-100">
-                    See projects →
-                </a>
-            </div>
+            {
+                relatedProject && (
+                    <div class="mt-12 pt-8 border-t border-black/10 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 dark:border-white/10">
+                        <p class="text-sm text-gray-500 dark:text-[#817B76]">
+                            More on {relatedProject.title}, including current status and code.
+                        </p>
+                        <div class="flex items-center gap-5 shrink-0 text-sm">
+                            <a
+                                href={`/projects/${relatedProject.slug}/`}
+                                class="subtle-link text-gray-900 dark:text-stone-100"
+                            >
+                                Project notes →
+                            </a>
+                            <a
+                                href={relatedProject.repoUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                class="subtle-link text-gray-500 hover:text-black dark:text-[#817B76] dark:hover:text-stone-100"
+                            >
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </div>
+                )
+            }
         </main>
 
         <Footer />

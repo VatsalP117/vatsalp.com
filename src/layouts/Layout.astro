@@ -8,7 +8,7 @@ interface Props {
 
 const {
 	title,
-	description = "Vatsal Patel builds backend systems, useful tools, and experiments with agentic coding.",
+	description = "Vatsal Patel — software engineer rooted in backend systems and databases, currently exploring AI engineering and small local models.",
 	noindex = false,
 } = Astro.props;
 
@@ -20,7 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="theme-color" content="#f8f7f3" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />

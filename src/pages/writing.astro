@@ -1,65 +1,62 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
-import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
-
-const posts = [
-    {
-        id: "the-interesting-part-of-agentic-coding",
-        label: "Agentic coding",
-        title: "The interesting part of agentic coding is the harness",
-        readTime: "4 min read",
-        excerpt:
-            "Code generation is the flashy bit. Context, boundaries, verification, and feedback loops are what make an agent useful twice.",
-    },
-    {
-        id: "push-and-deploy-is-a-complicated-sentence",
-        label: "Building Hostbox",
-        title: "“Push and deploy” is a surprisingly complicated sentence",
-        readTime: "5 min read",
-        excerpt:
-            "A deployment button hides commit identity, build isolation, state transitions, routing, logs, and a lot of ways to fail halfway through.",
-    },
-    {
-        id: "learning-postgres-past-the-happy-path",
-        label: "Learning in public",
-        title: "Learning Postgres past the happy path",
-        readTime: "3 min read",
-        excerpt:
-            "I knew how to put data into Postgres. I’m learning how to understand what it does after that—and why a query changes its mind.",
-    },
-];
+import { writingPosts } from "../data/writing";
 ---
 
 <Layout
-    title="Notes — Vatsal Patel"
-    description="Notes by Vatsal Patel on backend systems, Postgres, deployment infrastructure, and agentic coding."
+    title="Writing | Vatsal Patel"
+    description="Longer engineering write-ups from Vatsal Patel on building systems, tools, and small local models."
 >
-    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+    <div class="max-w-[640px] mx-auto px-6 py-12 md:py-20">
         <Header currentPage="writing" />
-        <Navigation currentPage="writing" />
 
-        <main class="min-h-[300px]">
-            <div class="flex flex-col gap-8 page-enter stagger-list">
-                {
-                    posts.map((post) => (
-                        <a
-                            href={`/writing/${post.id}/`}
-                            class="interactive-row note-row group py-2 block"
-                        >
-                            <div class="flex justify-between items-baseline gap-4 mb-1 text-xs text-gray-400 font-mono dark:text-[#817B76]">
-                                <span>{post.label}</span>
-                                <span>{post.readTime}</span>
-                            </div>
-                            <h2 class="row-title font-medium text-lg mb-2 text-gray-900 group-hover:text-black dark:text-stone-100 dark:group-hover:text-white">
-                                {post.title}
-                            </h2>
-                            <p class="text-sm text-gray-500 leading-relaxed dark:text-[#817B76]">{post.excerpt}</p>
-                        </a>
-                    ))
-                }
-            </div>
+        <main id="main-content" tabindex="-1" class="page-enter space-y-12">
+            <section aria-labelledby="writing-page-heading">
+                <h1
+                    id="writing-page-heading"
+                    class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-gray-900 dark:text-stone-100"
+                >
+                    Writing
+                </h1>
+                <p class="text-gray-600 leading-relaxed dark:text-stone-400">
+                    Occasional write-ups when a project teaches me enough to be worth putting down
+                    properly—mostly the tradeoffs, weird bugs, and why-decisions that don’t fit in a
+                    README.
+                </p>
+            </section>
+
+            <section
+                aria-label="Articles"
+                class="pt-10 border-t border-black/10 dark:border-white/10"
+            >
+                <ul role="list" class="flex flex-col gap-8 stagger-list m-0 p-0 list-none">
+                    {
+                        writingPosts.map((post) => (
+                            <li>
+                                <a
+                                    href={`/writing/${post.id}/`}
+                                    class="interactive-row note-row group py-2 block"
+                                >
+                                    <div class="flex justify-between items-baseline gap-4 mb-1.5 text-xs text-gray-500 font-mono dark:text-[#817B76]">
+                                        <span>{post.topic}</span>
+                                        <span>
+                                            {post.date} · {post.readTime}
+                                        </span>
+                                    </div>
+                                    <h2 class="row-title font-medium text-lg mb-2 text-gray-900 group-hover:text-black dark:text-stone-100 dark:group-hover:text-white">
+                                        {post.title}
+                                    </h2>
+                                    <p class="text-sm text-gray-500 leading-relaxed dark:text-stone-400">
+                                        {post.excerpt}
+                                    </p>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
         </main>
 
         <Footer />

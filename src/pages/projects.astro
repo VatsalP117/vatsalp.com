@@ -1,134 +1,178 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
-import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
+import {
+    getPrimaryProjects,
+    getLowerPriorityProjects,
+    smallProjects,
+} from "../data/projects";
 
-const featuredProjects = [
-    {
-        id: "hostbox",
-        title: "Hostbox",
-        description:
-            "A self-hostable deployment platform: push code, get a URL, keep the server. I’m building the Go control plane that coordinates isolated Docker builds, GitHub preview deployments, Caddy routing and TLS, live logs, rollbacks, and a CLI. The happy path looks simple because the machinery underneath is not.",
-        tags: ["Go", "Docker", "Caddy", "SQLite"],
-        link: "https://github.com/VatsalP117/hostbox",
-    },
-    {
-        id: "algomind",
-        title: "AlgoMind",
-        description:
-            "A spaced-repetition tool for software engineers who have solved the same binary-search problem three times and would prefer not to make it four. It schedules LeetCode problems and algorithm concepts based on recall, with a Chrome extension for quick capture and optional AI-generated hints.",
-        tags: ["Go", "PostgreSQL", "Next.js", "Chrome MV3"],
-        link: "https://github.com/VatsalP117/algomind",
-    },
-    {
-        id: "iris",
-        title: "Iris Analytics",
-        description:
-            "A small, self-hosted web analytics platform with a Go backend, React dashboard, and TypeScript SDK. Iris tracks useful things like pages, referrers, sessions, and web vitals without cookies or a permanent visitor profile. This site is also its testing ground, which feels appropriately recursive.",
-        tags: ["Go", "SQLite", "React", "TypeScript"],
-        link: "https://github.com/VatsalP117/iris",
-    },
-];
-
-const labProjects = [
-    {
-        title: "Argus",
-        description: "A local-first Reddit research pipeline using Go, DuckDB, and reproducible evidence exports.",
-        link: "https://github.com/VatsalP117/argus",
-    },
-    {
-        title: "Atlas",
-        description: "A macOS posture companion that uses AirPods motion data, because apparently my headphones can judge how I sit.",
-        link: "https://github.com/VatsalP117/atlas-macOS",
-    },
-    {
-        title: "DevPrefs",
-        description: "A private preference layer that helps coding agents remember how you like to work.",
-        link: "https://github.com/VatsalP117/devprefs",
-    },
-    {
-        title: "Course Note Copilot",
-        description: "A local-first study companion that turns course evidence into durable notes and Anki exports.",
-        link: "https://github.com/VatsalP117/course-note-copilot",
-    },
-];
+const primaryProjects = getPrimaryProjects();
+const lowerPriorityProjects = getLowerPriorityProjects();
 ---
 
 <Layout
-    title="Projects — Vatsal Patel"
-    description="Selected backend, infrastructure, analytics, and AI projects by Vatsal Patel."
+    title="Projects | Vatsal Patel"
+    description="Things Vatsal Patel is building across backend systems, developer tools, and small local models—what they are, why they exist, and where they’re at."
 >
-    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+    <div class="max-w-[640px] mx-auto px-6 py-12 md:py-20">
         <Header currentPage="projects" />
-        <Navigation currentPage="projects" />
 
-        <main class="min-h-[300px] page-enter">
-            <div class="space-y-12 stagger-list">
-                {
-                    featuredProjects.map((project) => (
-                        <article id={project.id} class="interactive-row scroll-mt-24">
-                            <div class="flex justify-between items-baseline gap-4 mb-3">
-                                <h2 class="row-title font-medium text-lg text-gray-900 dark:text-stone-100">{project.title}</h2>
-                                <a
-                                    href={project.link}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    class="subtle-link text-xs text-gray-400 hover:text-black shrink-0 dark:text-[#817B76] dark:hover:text-stone-100"
-                                >
-                                    GitHub ↗
-                                </a>
-                            </div>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4 dark:text-stone-400">
-                                {project.description}
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                {project.tags.map((tag) => (
-                                    <span class="text-[10px] uppercase tracking-wider font-semibold text-gray-500 bg-black/[0.035] border border-black/[0.055] px-2 py-1 rounded-md transition-[background-color,border-color,color] duration-200 hover:bg-white hover:border-black/10 hover:text-gray-700 dark:bg-white/[0.035] dark:border-white/[0.07] dark:text-[#817B76] dark:hover:bg-white/[0.07] dark:hover:border-white/15 dark:hover:text-stone-300">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        </article>
-                    ))
-                }
-            </div>
-
-            <section id="weekend-lab" class="scroll-mt-24 mt-16 pt-12 border-t border-gray-200 dark:border-white/10">
-                <h2 class="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wider dark:text-stone-100">
-                    Weekend projects
-                </h2>
-                <p class="text-sm text-gray-500 leading-relaxed mb-8 dark:text-[#817B76]">
-                    Smaller tools for learning a stack, fixing an oddly specific annoyance,
-                    or finding out whether an idea survives Sunday evening.
+        <main id="main-content" tabindex="-1" class="page-enter space-y-14">
+            <section aria-labelledby="projects-page-heading">
+                <h1
+                    id="projects-page-heading"
+                    class="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-gray-900 dark:text-stone-100"
+                >
+                    Projects
+                </h1>
+                <p class="text-gray-600 leading-relaxed dark:text-stone-400">
+                    Things I built because I wanted them myself, or because the only way to stop
+                    hand-waving about how something works is to build a small version of it. Click
+                    any project below for the full picture: what I’m building, why I bothered, and
+                    where it actually stands right now.
                 </p>
-                <div class="space-y-6 stagger-list">
+            </section>
+
+            <section
+                aria-labelledby="active-projects-heading"
+                class="pt-10 border-t border-black/10 dark:border-white/10"
+            >
+                <h2
+                    id="active-projects-heading"
+                    class="text-xs font-mono uppercase tracking-wider text-gray-500 mb-7 dark:text-[#817B76]"
+                >
+                    Active &amp; running
+                </h2>
+                <ul role="list" class="space-y-9 stagger-list m-0 p-0 list-none">
                     {
-                        labProjects.map((project) => (
-                            <a
-                                href={project.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                class="interactive-row group block"
-                            >
-                                <div class="flex justify-between gap-4 mb-1">
-                                    <h3 class="row-title text-sm font-medium text-gray-900 dark:text-stone-100">
-                                        {project.title}
-                                    </h3>
-                                    <span class="row-arrow text-gray-300 dark:text-[#817B76]">↗</span>
-                                </div>
-                                <p class="text-sm text-gray-500 leading-relaxed dark:text-[#817B76]">{project.description}</p>
-                            </a>
+                        primaryProjects.map((project) => (
+                            <li>
+                                <a
+                                    href={`/projects/${project.slug}/`}
+                                    class="interactive-row group block py-1"
+                                >
+                                    <div class="flex items-baseline justify-between gap-4 mb-1.5">
+                                        <h3 class="row-title text-base font-medium text-gray-900 dark:text-stone-100">
+                                            {project.title}
+                                        </h3>
+                                        <span class="text-xs font-mono text-gray-400 shrink-0 dark:text-[#817B76]">
+                                            {project.status} · {project.updated}
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 leading-relaxed mb-1.5 dark:text-stone-300">
+                                        {project.summary}
+                                    </p>
+                                    <p class="text-xs text-gray-500 leading-relaxed dark:text-[#817B76]">
+                                        <span class="font-mono text-gray-400 dark:text-stone-500">
+                                            Now:
+                                        </span>{" "}
+                                        {project.indexStatusNote}
+                                    </p>
+                                </a>
+                            </li>
                         ))
                     }
-                </div>
+                </ul>
+            </section>
+
+            {
+                lowerPriorityProjects.length > 0 && (
+                    <section
+                        aria-labelledby="on-deck-heading"
+                        class="pt-10 border-t border-black/10 dark:border-white/10"
+                    >
+                        <h2
+                            id="on-deck-heading"
+                            class="text-xs font-mono uppercase tracking-wider text-gray-500 mb-7 dark:text-[#817B76]"
+                        >
+                            On the back burner
+                        </h2>
+                        <ul role="list" class="space-y-8 stagger-list m-0 p-0 list-none">
+                            {lowerPriorityProjects.map((project) => (
+                                <li>
+                                    <a
+                                        href={`/projects/${project.slug}/`}
+                                        class="interactive-row group block py-1"
+                                    >
+                                        <div class="flex items-baseline justify-between gap-4 mb-1.5">
+                                            <h3 class="row-title text-base font-medium text-gray-900 dark:text-stone-100">
+                                                {project.title}
+                                            </h3>
+                                            <span class="text-xs font-mono text-gray-400 shrink-0 dark:text-[#817B76]">
+                                                {project.status} · {project.updated}
+                                            </span>
+                                        </div>
+                                        <p class="text-sm text-gray-600 leading-relaxed mb-1.5 dark:text-stone-300">
+                                            {project.summary}
+                                        </p>
+                                        <p class="text-xs text-gray-500 leading-relaxed dark:text-[#817B76]">
+                                            <span class="font-mono text-gray-400 dark:text-stone-500">
+                                                Now:
+                                            </span>{" "}
+                                            {project.indexStatusNote}
+                                        </p>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )
+            }
+
+            <section
+                aria-labelledby="smaller-projects-heading"
+                class="pt-10 border-t border-black/10 dark:border-white/10"
+            >
+                <h2
+                    id="smaller-projects-heading"
+                    class="text-xs font-mono uppercase tracking-wider text-gray-500 mb-3 dark:text-[#817B76]"
+                >
+                    Smaller tools &amp; experiments
+                </h2>
+                <p class="text-sm text-gray-500 leading-relaxed mb-7 dark:text-[#817B76]">
+                    Smaller utilities built to fix an oddly specific annoyance, test an idea, or
+                    learn a corner of a stack.
+                </p>
+
+                <ul role="list" class="space-y-6 stagger-list m-0 p-0 list-none">
+                    {
+                        smallProjects.map((project) => (
+                            <li>
+                                <a
+                                    href={project.repoUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    class="interactive-row group block py-0.5"
+                                >
+                                    <div class="flex items-baseline justify-between gap-4 mb-1">
+                                        <h3 class="row-title text-sm font-medium text-gray-900 dark:text-stone-100">
+                                            {project.title}
+                                        </h3>
+                                        <span
+                                            class="row-arrow text-xs text-gray-400 dark:text-[#817B76]"
+                                            aria-hidden="true"
+                                        >
+                                            ↗
+                                        </span>
+                                    </div>
+                                    <p class="text-sm text-gray-500 leading-relaxed dark:text-stone-400">
+                                        {project.summary}
+                                    </p>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+
                 <a
                     href="https://github.com/VatsalP117?tab=repositories"
                     target="_blank"
                     rel="noreferrer"
-                    class="subtle-link inline-block mt-10 text-sm text-gray-400 hover:text-black dark:text-[#817B76] dark:hover:text-stone-100"
+                    class="subtle-link inline-block mt-10 text-sm text-gray-500 hover:text-black dark:text-[#817B76] dark:hover:text-stone-100"
                 >
-                    View the rest on GitHub →
+                    Everything else on GitHub →
                 </a>
             </section>
         </main>

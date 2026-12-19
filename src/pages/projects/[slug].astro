@@ -1,0 +1,139 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { flagshipProjects } from "../../data/projects";
+import type { FlagshipProject } from "../../data/projects";
+
+export function getStaticPaths() {
+    return flagshipProjects.map((project) => ({
+        params: { slug: project.slug },
+        props: { project },
+    }));
+}
+
+interface Props {
+    project: FlagshipProject;
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.title} | Vatsal Patel`} description={project.lead}>
+    <div class="max-w-[640px] mx-auto px-6 py-12 md:py-20">
+        <Header currentPage="projects" />
+
+        <main id="main-content" tabindex="-1" class="page-enter">
+            <a
+                href="/projects/"
+                class="subtle-link inline-block text-sm text-gray-500 hover:text-black mb-8 dark:text-[#817B76] dark:hover:text-stone-100"
+            >
+                ← Projects
+            </a>
+
+            <header class="pb-8 mb-10 border-b border-black/10 dark:border-white/10">
+                <h1
+                    class="text-2xl md:text-3xl font-bold tracking-tight mb-3 text-gray-900 dark:text-stone-100"
+                >
+                    {project.title}
+                </h1>
+                <div
+                    class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-gray-500 mb-5 dark:text-[#817B76]"
+                >
+                    <span>{project.status}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>updated {project.updated}</span>
+                    <span aria-hidden="true">·</span>
+                    <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="subtle-link text-gray-700 hover:text-black dark:text-stone-300 dark:hover:text-stone-100"
+                    >
+                        GitHub ↗
+                    </a>
+                </div>
+                <p class="text-gray-600 leading-relaxed dark:text-stone-400">
+                    {project.lead}
+                </p>
+            </header>
+
+            <div class="space-y-10">
+                <section aria-labelledby="what-heading">
+                    <h2
+                        id="what-heading"
+                        class="text-lg font-semibold text-gray-900 mb-3.5 dark:text-stone-100"
+                    >
+                        What I’m building
+                    </h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed dark:text-stone-400">
+                        {project.what.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                </section>
+
+                <section aria-labelledby="why-heading">
+                    <h2
+                        id="why-heading"
+                        class="text-lg font-semibold text-gray-900 mb-3.5 dark:text-stone-100"
+                    >
+                        Why I built it
+                    </h2>
+                    <div class="space-y-4 text-gray-600 leading-relaxed dark:text-stone-400">
+                        {project.why.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                </section>
+
+                <section aria-labelledby="where-heading">
+                    <h2
+                        id="where-heading"
+                        class="text-lg font-semibold text-gray-900 mb-3.5 dark:text-stone-100"
+                    >
+                        Where it’s at
+                    </h2>
+
+                    {
+                        project.metrics && project.metrics.length > 0 && (
+                            <dl class="metric-strip mb-6">
+                                {project.metrics.map((metric) => (
+                                    <div>
+                                        <dt class="text-[11px] font-mono text-gray-500 mb-0.5 dark:text-[#817B76]">
+                                            {metric.label}
+                                        </dt>
+                                        <dd class="text-xs sm:text-[13px] font-mono font-medium text-gray-900 m-0 dark:text-stone-100">
+                                            {metric.value}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        )
+                    }
+
+                    <div class="space-y-4 text-gray-600 leading-relaxed dark:text-stone-400">
+                        {project.whereAt.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                </section>
+
+                {
+                    project.relatedLinks && project.relatedLinks.length > 0 && (
+                        <div class="pt-8 border-t border-black/10 space-y-2.5 dark:border-white/10">
+                            {project.relatedLinks.map((link) => (
+                                <div>
+                                    <a
+                                        href={link.href}
+                                        target={link.external ? "_blank" : undefined}
+                                        rel={link.external ? "noreferrer" : undefined}
+                                        class="subtle-link text-sm text-gray-900 dark:text-stone-100"
+                                    >
+                                        {link.label}
+                                    </a>
+                                </div>
+                            ))}
+                        </div>
+                    )
+                }
+            </div>
+        </main>
+
+        <Footer />
+    </div>
+</Layout>
