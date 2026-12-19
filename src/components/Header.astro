@@ -11,48 +11,48 @@ const { currentPage } = Astro.props;
 <header class="mb-14 pb-6 border-b border-black/8 dark:border-white/10">
     <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <div class="flex items-center justify-between gap-4">
-        <a
-            href="/"
-            class="inline-flex items-center min-h-[44px] text-sm font-medium tracking-tight text-gray-900 hover:text-black transition-colors duration-200 shrink-0 dark:text-stone-100 dark:hover:text-white"
-            aria-current={currentPage === "home" ? "page" : undefined}
-        >
-            Vatsal Patel
-        </a>
+        <nav aria-label="Primary">
+            <ul class="flex items-center gap-5 sm:gap-6 text-sm m-0 p-0 list-none">
+                <li>
+                    <a
+                        href="/"
+                        class="nav-link"
+                        aria-current={currentPage === "home" ? "page" : undefined}
+                    >
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a
+                        href="/projects/"
+                        class="nav-link"
+                        aria-current={currentPage === "projects" ? "page" : undefined}
+                    >
+                        Projects
+                    </a>
+                </li>
+                <li>
+                    <a
+                        href="/writing/"
+                        class="nav-link"
+                        aria-current={currentPage === "writing" ? "page" : undefined}
+                    >
+                        Writing
+                    </a>
+                </li>
+                <li>
+                    <a
+                        href="https://github.com/VatsalP117"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="nav-link"
+                    >
+                        GitHub
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
-        <div class="flex items-center gap-4 sm:gap-6">
-            <nav aria-label="Primary">
-                <ul class="flex items-center gap-4 sm:gap-6 text-sm m-0 p-0 list-none">
-                    <li>
-                        <a
-                            href="/projects/"
-                            class="nav-link"
-                            aria-current={currentPage === "projects" ? "page" : undefined}
-                        >
-                            Projects
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            href="/writing/"
-                            class="nav-link"
-                            aria-current={currentPage === "writing" ? "page" : undefined}
-                        >
-                            Writing
-                        </a>
-                    </li>
-                    <li>
-                        <a
-                            href="https://github.com/VatsalP117"
-                            target="_blank"
-                            rel="noreferrer"
-                            class="nav-link"
-                        >
-                            GitHub
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-            <ThemeToggle />
-        </div>
+        <ThemeToggle />
     </div>
 </header>
