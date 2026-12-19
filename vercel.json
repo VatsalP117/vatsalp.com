@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "routes": [
+    {
+      "src": "^/_astro/.*$",
+      "headers": { "cache-control": "public, max-age=31536000, immutable" },
+      "continue": true
+    },
+    {
+      "src": "^/(?!_astro/).*$",
+      "headers": { "cache-control": "public, max-age=60" },
+      "continue": true
+    },
+    {
+      "src": "^/(?!_vercel/|\\.well-known/)((?:[^/]+/)*[^/.]+)$",
+      "status": 308,
+      "headers": { "Location": "/$1/" }
+    },
+    {
+      "src": "^/(?!_astro/|_vercel/|\\.well-known/|favicon\\.)(.*)$",
+      "has": [{ "type": "host", "value": "notes.vatsalp.com" }],
+      "dest": "/notes/$1"
+    },
+    { "handle": "filesystem" }
+  ]
+}
