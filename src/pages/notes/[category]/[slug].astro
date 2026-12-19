@@ -1,0 +1,93 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ThemeToggle from "../../../components/ThemeToggle.astro";
+import Footer from "../../../components/Footer.astro";
+import { studyNotes, getCategory } from "../../../data/study-notes";
+import type { StudyNote } from "../../../data/study-notes/types";
+
+export function getStaticPaths() {
+    return studyNotes.map((note) => ({
+        params: { category: note.category, slug: note.slug },
+        props: { note },
+    }));
+}
+
+interface Props {
+    note: StudyNote;
+}
+
+const { note } = Astro.props;
+const category = getCategory(note.category);
+---
+
+<Layout
+    title={`${note.title} | Notes | Vatsal Patel`}
+    description={note.summary}
+    noindex={true}
+>
+    <script is:inline>
+        if (!window.location.pathname.endsWith("/")) {
+            window.location.replace(window.location.pathname + "/");
+        }
+    </script>
+
+    <div class="max-w-[640px] mx-auto px-6 py-16 md:py-24">
+        <div class="flex items-center justify-between mb-12 no-print">
+            <a
+                href="../../"
+                class="subtle-link inline-block text-sm text-gray-400 hover:text-black dark:text-[#817B76] dark:hover:text-stone-100"
+            >
+                ← Back to notes
+            </a>
+            <ThemeToggle />
+        </div>
+
+        <main class="page-enter">
+            <header class="mb-10 pb-8 border-b border-black/10 dark:border-white/10">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-gray-400 mb-4 dark:text-[#817B76]">
+                    <span>{category?.name ?? note.category}</span>
+                    <span class="text-gray-300 dark:text-white/20">/</span>
+                    <span>{note.session} &middot; {note.moduleId}</span>
+                    <span class="text-gray-300 dark:text-white/20">/</span>
+                    <span>{note.date}</span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight tracking-tight dark:text-stone-100">
+                    {note.title}
+                </h1>
+                <p class="text-sm text-gray-500 leading-relaxed dark:text-[#817B76]">
+                    {note.summary}
+                </p>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 mt-4 text-xs font-mono text-gray-400 dark:text-[#817B76]">
+                    <span>Mastery: <strong class="text-gray-700 font-medium dark:text-stone-300">{note.level}</strong></span>
+                    {note.nextReview && (
+                        <span>Next review: <strong class="text-gray-700 font-medium dark:text-stone-300">{note.nextReview}</strong></span>
+                    )}
+                </div>
+            </header>
+
+            <article class="study-prose" set:html={note.content} />
+
+            {
+                note.nextUp && (
+                    <>
+                        <hr class="my-12 border-gray-200 dark:border-white/10" />
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-gray-50 p-5 rounded-lg dark:bg-white/[0.035] no-print">
+                            <div>
+                                <p class="text-xs font-mono text-gray-400 mb-1 dark:text-[#817B76]">Up next</p>
+                                <p class="text-sm text-gray-700 dark:text-stone-300">{note.nextUp}</p>
+                            </div>
+                            <a
+                                href="../../"
+                                class="subtle-link text-sm text-gray-900 shrink-0 dark:text-stone-100"
+                            >
+                                All notes →
+                            </a>
+                        </div>
+                    </>
+                )
+            }
+        </main>
+
+        <Footer />
+    </div>
+</Layout>

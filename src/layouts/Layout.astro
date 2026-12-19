@@ -3,11 +3,13 @@ import "../styles/global.css";
 interface Props {
 	title: string;
 	description?: string;
+	noindex?: boolean;
 }
 
 const {
 	title,
 	description = "Vatsal Patel builds backend systems, useful tools, and experiments with agentic coding.",
+	noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
@@ -25,7 +27,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonicalURL} />
 		<meta name="twitter:card" content="summary" />
-		<link rel="canonical" href={canonicalURL} />
+		{noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonicalURL} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
