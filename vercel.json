@@ -18,7 +18,7 @@
       "headers": { "Location": "/$1/" }
     },
     {
-      "src": "^/(?!_astro/|_vercel/|\\.well-known/|favicon\\.)(.*)$",
+      "src": "^/(?!_astro/|_vercel/|\\.well-known/|favicon\\.|apple-touch-icon\\.png$)(.*)$",
       "has": [{ "type": "host", "value": "notes.vatsalp.com" }],
       "dest": "/notes/$1"
     },
