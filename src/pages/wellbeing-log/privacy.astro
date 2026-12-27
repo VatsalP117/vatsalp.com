@@ -1,0 +1,82 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Layout
+    title="Wellbeing Log privacy policy | Vatsal Patel"
+    description="How Wellbeing Log, a personal app by Vatsal Patel, uses Google Health data."
+    noindex
+>
+    <div class="max-w-[640px] mx-auto px-6 py-12 md:py-20">
+        <Header />
+
+        <main id="main-content" tabindex="-1" class="page-enter">
+            <header class="pb-8 mb-10 border-b border-black/10 dark:border-white/10">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight tracking-tight dark:text-stone-100">
+                    Wellbeing Log privacy policy
+                </h1>
+                <p class="text-sm text-gray-500 leading-relaxed dark:text-stone-400">
+                    Last updated 27 December 2026
+                </p>
+            </header>
+
+            <article class="article-prose">
+                <p>
+                    Wellbeing Log is a personal app I built to keep track of my own training, sleep
+                    and recovery. I am its only intended user. It is not a public service, so please
+                    don't connect your Google account to it.
+                </p>
+
+                <h2>What it reads</h2>
+                <p>
+                    With my permission, it has read-only access to three kinds of Google Health data:
+                    sleep, activity and fitness, and health metrics. From these it saves four numbers
+                    a day: minutes asleep, resting heart rate, heart rate variability and steps. It
+                    cannot change anything in Google Health.
+                </p>
+
+                <h2>What it is used for</h2>
+                <p>
+                    The numbers appear on a private dashboard and help suggest an easier or normal
+                    training day. They are not sold, used for advertising, or used by me to train
+                    AI models.
+                </p>
+
+                <h2>Where it goes</h2>
+                <ul>
+                    <li>The daily numbers are stored in a private Supabase database, with backups on a private server.</li>
+                    <li>The dashboard is hosted on Vercel, behind a login.</li>
+                    <li>
+                        When I ask my assistant for the day's plan, that day's sleep, resting heart
+                        rate and heart rate variability are processed by DeepSeek, an AI provider, to
+                        write the reply. The reply is delivered through WhatsApp.
+                    </li>
+                    <li>
+                        I sometimes review my progress and maintain the app with Claude, an AI
+                        assistant from Anthropic, which can read the same numbers while helping me.
+                    </li>
+                </ul>
+                <p>The data is not shared with anyone else.</p>
+
+                <h2>Google's rules</h2>
+                <p>
+                    Wellbeing Log's use and transfer of information received from Google APIs will
+                    adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+                    including the Limited Use requirements.
+                </p>
+
+                <h2>Keeping and deleting data</h2>
+                <p>
+                    Data is kept until I delete it. Access can be removed at any time from the
+                    <a href="https://myaccount.google.com/connections">Google Account connections page</a>,
+                    which stops any further reading. For questions or a deletion request, use the
+                    email link below.
+                </p>
+            </article>
+        </main>
+
+        <Footer />
+    </div>
+</Layout>
