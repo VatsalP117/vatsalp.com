@@ -32,30 +32,33 @@ import Footer from "../../components/Footer.astro";
                 <h2>What it reads</h2>
                 <p>
                     With my permission, it has read-only access to three kinds of Google Health data:
-                    sleep, activity and fitness, and health metrics. From these it saves four numbers
-                    a day: minutes asleep, resting heart rate, heart rate variability and steps. It
+                    sleep, activity and fitness, and health metrics. From these it saves a daily
+                    summary: sleep times, length and stages, resting heart rate, heart rate
+                    variability, blood oxygen, breathing rate, skin temperature and steps. It also
+                    saves the type, time, average heart rate and active minutes of workouts. It
                     cannot change anything in Google Health.
                 </p>
 
                 <h2>What it is used for</h2>
                 <p>
-                    The numbers appear on a private dashboard and help suggest an easier or normal
-                    training day. They are not sold, used for advertising, or used by me to train
+                    The data appears on a private dashboard and helps suggest an easier or normal
+                    training day. It is not sold, used for advertising, or used by me to train
                     AI models.
                 </p>
 
                 <h2>Where it goes</h2>
                 <ul>
-                    <li>The daily numbers are stored in a private Supabase database, with backups on a private server.</li>
+                    <li>The data is stored in a private Supabase database, with backups on a private server.</li>
                     <li>The dashboard is hosted on Vercel, behind a login.</li>
                     <li>
                         When I ask my assistant for the day's plan, that day's sleep, resting heart
-                        rate and heart rate variability are processed by DeepSeek, an AI provider, to
-                        write the reply. The reply is delivered through WhatsApp.
+                        rate and heart rate variability, how they compare with recent weeks, and any
+                        unusual night readings are processed by DeepSeek, an AI provider, to write
+                        the reply. The reply is delivered through WhatsApp.
                     </li>
                     <li>
                         I sometimes review my progress and maintain the app with Claude, an AI
-                        assistant from Anthropic, which can read the same numbers while helping me.
+                        assistant from Anthropic, which can read the same data while helping me.
                     </li>
                 </ul>
                 <p>The data is not shared with anyone else.</p>
