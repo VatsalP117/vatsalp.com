@@ -1,16 +1,25 @@
 ---
 import "../styles/global.css";
+import Maintenance from "../components/Maintenance.astro";
+import { ALWAYS_LIVE, UNDER_MAINTENANCE } from "../config";
 interface Props {
 	title: string;
 	description?: string;
 	noindex?: boolean;
 }
 
+const path = Astro.url.pathname.replace(/\/$/, "");
+const maintenance = UNDER_MAINTENANCE && import.meta.env.PROD && !ALWAYS_LIVE.includes(path);
+
 const {
-	title,
-	description = "Vatsal Patel. Backend engineering, systems, databases, and lately tinkering with AI engineering and small local models.",
+	title: pageTitle,
+	description: pageDescription = "Vatsal Patel. Backend engineering, systems, databases, and lately tinkering with AI engineering and small local models.",
 	noindex = false,
 } = Astro.props;
+
+// During maintenance, page titles and descriptions stay hidden too.
+const title = maintenance ? "Vatsal Patel" : pageTitle;
+const description = maintenance ? "I’m currently building this." : pageDescription;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
@@ -50,7 +59,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 		</script>
 	</head>
 	<body>
-		<slot />
+		{maintenance ? <Maintenance /> : <slot />}
 		<script>
 			import { Iris } from "iris-analytics";
 
