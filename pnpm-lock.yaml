@@ -15,8 +15,8 @@ importers:
         specifier: ^5.16.15
         version: 5.18.2(jiti@2.6.1)(lightningcss@1.31.1)(rollup@4.59.0)(typescript@5.9.3)
       iris-analytics:
-        specifier: ^0.2.3
-        version: 0.2.3
+        specifier: ^2.0.0
+        version: 2.0.0
       tailwindcss:
         specifier: ^4.1.18
         version: 4.2.0
@@ -1158,8 +1158,8 @@ packages:
   import-meta-resolve@4.2.0:
     resolution: {integrity: sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==}
 
-  iris-analytics@0.2.3:
-    resolution: {integrity: sha512-8frdQZ9Cd2QXAMSKVb+tUV8nHJGJvd/rTCAtoL3mnF/dw8AItXQuBXZAnZqnHjqWlgv+lFzDdxkDuFjPiHAQWQ==}
+  iris-analytics@2.0.0:
+    resolution: {integrity: sha512-DbVVhehKEBrqdDbbg663Oiq6wulB/t/k7Q3+4XXPnctkHM/hk9MPm87CNIWnjVjZMf/4UYa4UQDlTjlD4LYdKQ==}
 
   iron-webcrypto@1.2.1:
     resolution: {integrity: sha512-feOM6FaSr6rEABp/eDfVseKyTMDt+KGpeB35SkVn9Tyn0CqvVsY3EwI0v5i8nMHyJnzCIQf7nsy3p41TPkJZhg==}
@@ -2911,7 +2911,7 @@ snapshots:
 
   import-meta-resolve@4.2.0: {}
 
-  iris-analytics@0.2.3:
+  iris-analytics@2.0.0:
     dependencies:
       web-vitals: 5.3.0
 
