@@ -65,7 +65,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 
 			const host = import.meta.env.PUBLIC_IRIS_HOST;
 			if (host) {
-				const iris = new Iris({ host, siteId: "vatsalp.com" });
+				const iris = new Iris({
+					host,
+					siteId: "vatsalp.com",
+					autocapture: { pageviews: true, webvitals: true },
+				});
 				iris.start();
 			}
 		</script>
